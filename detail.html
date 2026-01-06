@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="五金产品数据库 - 产品详情">
+    <meta name="keywords" content="五金产品,数据库,详情,表格">
+    <title>产品详情 - 五金产品数据库</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        /* 三级页面特定样式 */
+        body, html {
+            overflow: hidden;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 64px);
+        }
+        
+        /* 内容区域样式 */
+        .content-area {
+            width: 100%;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 页面头部样式 */
+        .page-header {
+            margin: 0;
+            padding: var(--space-4) var(--space-6);
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 16px 0 16px;
+            margin-bottom: -16px;
+        }
+        
+        /* iframe样式 */
+        .table-container {
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .cloud-table {
+            width: 100%;
+            height: 100%;
+            border: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* 弹出框样式 */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .popup-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .popup-image {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        
+        .popup-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .popup-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .popup-button {
+            background-color: #409EFF;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .popup-button:hover {
+            background-color: #66B1FF;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: var(--space-3); text-decoration: none;">
+                    <div class="logo-placeholder"><img
+                            src="./assets/logos/logo.png"
+                            alt="恒坤电子"></div>
+                </a>
+            </div>
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input 
+                    type="search" 
+                    class="search-input" 
+                    placeholder="搜索产品..."
+                    aria-label="搜索产品"
+                    id="searchInput"
+                >
+            </div>
+            
+            <!-- Language Section -->
+            <div class="language-section">
+                <button class="language-btn active" data-lang="zh" aria-label="切换到中文">
+                    <span class="flag">🇨🇳</span>
+                    <span>中文</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+        <!-- Content Area -->
+        <section class="content-area" id="contentArea" role="main">
+            <!-- 页面顶部 -->
+            <div id="top" class="page-header">
+                <nav class="breadcrumb" aria-label="面包屑导航">
+                    <a href="index.html" class="breadcrumb-link">首页</a>
+                    <span class="breadcrumb-separator">></span>
+                    <a href="#" id="categoryLink" class="breadcrumb-link">产品分类</a>
+                    <span class="breadcrumb-separator">></span>
+                    <span id="parentProduct" class="breadcrumb-link">父产品</span>
+                    <span class="breadcrumb-separator">></span>
+                    <span class="breadcrumb-current" id="currentProduct">产品详情</span>
+                </nav>
+            </div>
+            
+            <script>
+                // 从URL获取产品名称并更新面包屑
+                document.addEventListener('DOMContentLoaded', function() {
+                    // 获取URL参数
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const categoryName = urlParams.get('category');
+                    const parentProduct = urlParams.get('parentProduct');
+                    const productName = urlParams.get('product');
+                    
+                    // 定义分类名称到锚点ID的映射
+                    const categoryToAnchor = {
+                        '紧固与连接': 'fastening-and-connection',
+                        '管道、管材、软管及配件': 'pipes-and-fittings',
+                        '动力传输': 'dongli-chuanshu',
+                        '密封': 'mi-feng',
+                        '流量和液位控制': 'liuliang-yeweikongzhi',
+                        '压力和温度控制': 'yali-wendukongzhi',
+                        '过滤': 'guo-lv',
+                        '电气与照明': 'dianqi-zhaoming'
+                    };
+                    
+                    // 更新面包屑中的分类名称
+                    const categoryLink = document.getElementById('categoryLink');
+                    if (categoryName && categoryLink) {
+                        categoryLink.textContent = decodeURIComponent(categoryName);
+                        // 设置分类链接，点击跳转到首页对应位置
+                        const anchorId = categoryToAnchor[categoryName] || categoryName.toLowerCase().replace(/[与、，。！？；：]/g, '-');
+                        categoryLink.href = `index.html#${anchorId}`;
+                    }
+                    
+                    // 更新面包屑中的父产品名称
+                    const parentProductSpan = document.getElementById('parentProduct');
+                    if (parentProduct && parentProductSpan) {
+                        // 创建可点击的链接
+                        const parentProductLink = document.createElement('a');
+                        parentProductLink.textContent = decodeURIComponent(parentProduct);
+                        parentProductLink.className = 'breadcrumb-link';
+                        
+                        // 设置链接地址，跳转到对应分类页面
+                        parentProductLink.href = `category.html?category=${encodeURIComponent(categoryName)}&product=${encodeURIComponent(parentProduct)}`;
+                        
+                        // 替换原来的span标签
+                        parentProductSpan.parentNode.replaceChild(parentProductLink, parentProductSpan);
+                    } else {
+                        // 如果没有父产品名称，隐藏该面包屑项
+                        parentProductSpan.style.display = 'none';
+                        parentProductSpan.previousElementSibling.style.display = 'none';
+                    }
+                    
+                    // 更新面包屑中的当前产品名称，并设置为可点击链接
+                    const currentProductSpan = document.getElementById('currentProduct');
+                    if (productName && currentProductSpan) {
+                        // 创建可点击的链接
+                        const productLink = document.createElement('a');
+                        productLink.textContent = decodeURIComponent(productName);
+                        productLink.className = 'breadcrumb-link';
+                        
+                        // 设置链接地址，跳转到对应分类的锚点
+                        const anchorId = categoryToAnchor[categoryName] || categoryName.toLowerCase().replace(/[与、，。！？；：]/g, '-');
+                        productLink.href = `index.html#${anchorId}`;
+                        
+                        // 替换原来的span标签
+                        currentProductSpan.parentNode.replaceChild(productLink, currentProductSpan);
+                        
+                        // 更新页面标题
+                        document.title = productName + ' - 五金产品数据库';
+                    }
+                });
+            </script>
+
+            <!-- 云表格嵌入 -->
+            <div class="table-container">
+                <iframe 
+                    src="" 
+                    class="cloud-table" 
+                    title="产品详情表格"
+                    allowfullscreen
+                    loading="lazy"
+                    id="cloudTable"
+                ></iframe>
+            </div>
+        </section>
+    </main>
+
+    <!-- 弹出框HTML结构 -->
+    <div class="popup-overlay" id="popupOverlay" style="display: none;">
+        <div class="popup-container">
+            <img src="./assets/images/setting.png" alt="设置提示" class="popup-image">
+            <div class="popup-footer">
+                <label class="popup-checkbox">
+                    <input type="checkbox" id="dontShowAgain">
+                    <span>7天内不再提醒</span>
+                </label>
+                <button class="popup-button" id="closePopup">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        // 产品到完整云表格链接的映射
+        // 您可以在这里手动添加不同产品的完整链接
+        const productToTableUrl = {
+            '内六角螺钉': 'https://www.kdocs.cn/wo/sl/v1mb6De',
+            '圆头螺钉': 'https://www.kdocs.cn/wo/sl/v1h8ut7',
+            '六角头螺钉': 'https://www.kdocs.cn/wo/sl/v12uU6fQ',
+            '沉头螺钉': 'https://www.kdocs.cn/wo/sl/v135aIqn',
+            '自攻螺钉': 'https://www.kdocs.cn/wo/sl/v11FyQzo',
+            '限位轴肩凸螺栓': 'https://www.kdocs.cn/wo/sl/v135Cwgh',
+            '紧定螺钉': 'https://www.kdocs.cn/wo/sl/v1452Jlt',
+            '木螺钉': 'https://www.kdocs.cn/wo/sl/v14EW2sD',
+            // 在这里添加更多产品链接
+            // '产品名称': '完整的表格链接',
+        };
+        
+        // 默认表格链接（当产品没有匹配的链接时使用）
+        const defaultTableUrl = 'https://www.kdocs.cn/l/cn7mGCl0aeJr';
+        
+        // 根据产品名称动态设置云表格链接
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const productName = urlParams.get('product');
+            
+            // 获取iframe元素
+            const cloudTable = document.getElementById('cloudTable');
+            
+            // 根据产品名称获取对应的表格链接
+            const decodedProductName = decodeURIComponent(productName);
+            const tableUrl = productToTableUrl[decodedProductName] || defaultTableUrl;
+            
+            // 设置iframe的src属性
+            cloudTable.src = tableUrl;
+            
+            // 调试信息
+            console.log('产品名称:', decodedProductName);
+            console.log('表格链接:', tableUrl);
+            
+            // 显示弹出框逻辑
+            showPopupIfNeeded();
+        });
+        
+        // 弹出框显示逻辑
+        function showPopupIfNeeded() {
+            const popupOverlay = document.getElementById('popupOverlay');
+            const dontShowAgainCheckbox = document.getElementById('dontShowAgain');
+            const closePopupButton = document.getElementById('closePopup');
+            
+            // 从localStorage获取上次显示时间和不再显示标志
+            const lastShowTime = localStorage.getItem('popupLastShowTime');
+            const dontShowAgain = localStorage.getItem('popupDontShowAgain');
+            const currentTime = new Date().getTime();
+            
+            // 检查是否需要显示弹出框
+            const oneDay = 24 * 60 * 60 * 1000; // 一天的毫秒数
+            const sevenDays = 7 * oneDay; // 七天的毫秒数
+            
+            if (!dontShowAgain && (!lastShowTime || (currentTime - parseInt(lastShowTime)) > oneDay)) {
+                // 显示弹出框
+                popupOverlay.style.display = 'flex';
+                
+                // 更新上次显示时间
+                localStorage.setItem('popupLastShowTime', currentTime.toString());
+            }
+            
+            // 关闭按钮点击事件
+            closePopupButton.addEventListener('click', function() {
+                if (dontShowAgainCheckbox.checked) {
+                    // 设置7天内不再显示
+                    localStorage.setItem('popupDontShowAgain', 'true');
+                    // 设置7天后自动清除不再显示标志
+                    setTimeout(() => {
+                        localStorage.removeItem('popupDontShowAgain');
+                    }, sevenDays);
+                }
+                
+                // 隐藏弹出框
+                popupOverlay.style.display = 'none';
+            });
+        }
+    </script>
+</body>
+</html>

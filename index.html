@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="五金产品数据库 - 专业五金产品分类展示平台">
+    <meta name="keywords" content="五金产品,数据库,分类,产品展示">
+    <title>五金产品数据库</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: var(--space-3); text-decoration: none;">
+                    <div class="logo-placeholder"><img src="./assets/logos/logo.png" alt="恒坤电子"></div>
+                </a>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="search" class="search-input" placeholder="搜索产品..." aria-label="搜索产品" id="searchInput">
+            </div>
+
+            <!-- Language Section -->
+            <div class="language-section">
+                <button class="language-btn active" data-lang="zh" aria-label="切换到中文">
+                    <span class="flag">🇨🇳</span>
+                    <span>中文</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" role="navigation" aria-label="主导航">
+            <ul class="nav-list" id="navList">
+                <li class="nav-item">
+                    <a href="#top" class="nav-link active" data-category="home">
+                        选择类别
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#fastening-and-connection" class="nav-link" data-category="fastening">
+                        紧固与连接
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#pipes-and-fittings" class="nav-link" data-category="pipes">
+                        管道、管材、软管及配件
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#dongli-chuanshu" class="nav-link" data-category="donglichuanshu">
+                        动力传输
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#mi-feng" class="nav-link" data-category="mifeng">
+                        密封
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#liuliang-yeweikongzhi" class="nav-link" data-category="liuliangheyeweikongzhi">
+                        流量和液位控制
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#yali-wendukongzhi" class="nav-link" data-category="yalihewendukongzhi">
+                        压力和温度控制
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#guo-lv" class="nav-link" data-category="guolv">
+                        过滤
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#dianqi-zhaoming" class="nav-link" data-category="dianqiyvzhaoming">
+                        电气与照明
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <section class="content-area" id="contentArea" role="main">
+            <!-- 首页顶部 -->
+            <div id="top" class="page-header">
+                <h1 class="page-title">恒坤五金产品数据库</h1>
+                <p class="page-subtitle">专业的五金产品分类展示数据库</p>
+            </div>
+
+            <!-- 图片悬停放大弹窗 -->
+            <div class="image-zoom-popup" id="imageZoomPopup">
+                <img src="" alt="放大图片" id="zoomImage">
+            </div>
+
+            <!-- 第一部分：紧固与连接 -->
+            <section id="fastening-and-connection" class="category-section">
+                <h2 class="section-title">紧固与连接</h2>
+
+                <!-- 副标题：紧固件 -->
+                <h4 class="subsection-title">紧固件</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=紧固与连接&product=螺丝和螺栓" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian01.jpg"
+                            alt="螺丝和螺栓" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">螺丝和螺栓</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=螺纹杆和螺柱" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian02.jpg"
+                            alt="螺纹杆和螺柱" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">螺纹杆和螺柱</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=吊环螺栓" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian03.jpg"
+                            alt="吊环螺栓" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">吊环螺栓</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=U形螺栓" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian04.jpg"
+                            alt="U形螺栓" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">U形螺栓</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=螺母" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian05.jpg"
+                            alt="螺母" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">螺母</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=垫圈" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian06.jpg" alt="垫圈" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">垫圈</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=垫片" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian07.jpg" alt="垫片" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">垫片</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=螺旋螺纹嵌件" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian08.jpg" alt="螺旋螺纹嵌件" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">螺旋螺纹嵌件</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=垫片与支撑柱" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian09.jpg" alt="垫片与支撑柱" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">垫片与支撑柱</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=销" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian10.jpg" alt="销" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">销</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=锚" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian11.jpg" alt="锚" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">锚</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=钉" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian12.jpg" alt="钉" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">钉</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=钉枪" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian13.jpg" alt="钉枪" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">钉枪</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=铆钉" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian14.jpg" alt="铆钉" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">铆钉</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=铆钉工具" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian15.jpg" alt="铆钉工具" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">铆钉工具</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=挡圈" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian16.jpg" alt="挡圈" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">挡圈</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=扎带" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian17.jpg" alt="扎带" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">扎带</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=磁铁" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian18.jpg" alt="磁铁" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">磁铁</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=弹簧" class="product-card">
+                        <img src="./assets/images/home/jingu/01jingujian/jingujian19.jpg" alt="弹簧" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">弹簧</h4>
+                        </div>
+                    </a>
+                </div>
+                <!-- 粘合剂和胶带 -->
+                <h4 class="subsection-title">粘合剂和胶带</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=紧固与连接&product=粘合剂" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="粘合剂" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">粘合剂</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=胶带" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="胶带" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">胶带</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=钩环" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="钩环" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">钩环</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 副标题：焊接、钎焊和锡焊 -->
+                <h4 class="subsection-title">焊接、钎焊和锡焊</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=紧固与连接&product=电极与导线" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="电极与导线" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电极与导线</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=电焊机" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="电焊机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电焊机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=燃气调节器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="燃气调节器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">燃气调节器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=焊接手套" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="焊接手套" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">焊接手套</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=焊接头盔和眼镜" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="焊接头盔和眼镜" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">焊接头盔和眼镜</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=防护屏" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="防护屏" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">防护屏</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=钎焊合金" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="钎焊合金" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">钎焊合金</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=火炬" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="火炬" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">火炬</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=焊料" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="焊料" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">焊料</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=电烙铁" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="电烙铁" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电烙铁</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=紧固与连接&product=大熔炉" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="大熔炉" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">大熔炉</h4>
+                        </div>
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第二部分：管道、管材、软管及配件 -->
+            <section id="pipes-and-fittings" class="category-section">
+                <h2 class="section-title">管道、管材、软管及配件</h2>
+                <div class="products-grid">
+                    <a href="category.html?category=管道、管材、软管及配件&product=管件及管道" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="管件及管道" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">管件及管道</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=管道吊架" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="管道吊架" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">管道吊架</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=管道接头" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="管道接头" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">管道接头</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=管道和管件维修夹具" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="管道和管件维修夹具" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">管道和管件维修夹具</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=管法兰扩张器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="管法兰扩张器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">管法兰扩张器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=管道" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="管道" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">管道</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=管件" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="管件" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">管件</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=管材切割器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="管材切割器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">管材切割器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=管材扩口工具" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="管材扩口工具" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">管材扩口工具</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=弯管机" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="弯管机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">弯管机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=歧管" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="歧管" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">歧管</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=软管" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="软管" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">软管</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=软管接头" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="软管接头" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">软管接头</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=软管喷嘴" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="软管喷嘴" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">软管喷嘴</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=软管和管夹" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="软管和管夹" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">软管和管夹</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=软管卷盘" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="软管卷盘" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">软管卷盘</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=管道、管材、软管及配件&product=储罐配件" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="储罐配件" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">储罐配件</h4>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第三部分：动力传输 -->
+            <section id="dongli-chuanshu" class="category-section">
+                <h2 class="section-title">动力传输</h2>
+
+                <!-- 副标题：旋转运动 -->
+                <h4 class="subsection-title">旋转运动</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=动力传输&product=轴承" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="轴承" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">轴承</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=衬套" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="衬套" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">衬套</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=轴承和齿轮拉拔器" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="轴承和齿轮拉拔器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">轴承和齿轮拉拔器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=轴承加热器" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="轴承加热器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">轴承加热器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=电机" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="电机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=减速器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="减速器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">减速器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=离合器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="离合器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">离合器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=刹车片和离合器片" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="刹车片和离合器片" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">刹车片和离合器片</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=轴" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="轴" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">轴</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=轴联器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="轴联器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">轴联器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=轴环" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="轴环" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">轴环</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=万向节" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="万向节" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">万向节</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=方钢" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="方钢" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">方钢</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=滑轮" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="滑轮" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">滑轮</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=传动带" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="传动带" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">传动带</h4>
+                        </div>
+                    </a>
+                </div>
+                <!-- 副标题：直线运动 -->
+                <h4 class="subsection-title">直线运动</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=动力传输&product=执行器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="执行器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">执行器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=直线运动轴承" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="轴承" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">直线运动轴承</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=直线运动轴" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="轴" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">直线运动轴</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=直线运动轴环" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="轴环" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">直线运动轴环</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=梯形螺纹杆" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="梯形螺纹杆" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">梯形螺纹杆</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=减震器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="减震器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">减震器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=杆端" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="杆端" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">杆端</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=直线运动弹簧" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="弹簧" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">直线运动弹簧</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 副标题：液压 -->
+                <h4 class="subsection-title">液压</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=动力传输&product=水泵" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="水泵" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">水泵</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=液压阀门" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="阀门" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">液压阀门</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=液压软管" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="软管" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">液压软管</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=液压软管接头" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="软管接头" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">液压软管接头</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=液压过滤器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="过滤器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">液压过滤器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=液压油" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="油" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">液压油</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=储液罐" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="储液罐" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">储液罐</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 副标题：气动元件 -->
+                <h4 class="subsection-title">气动元件</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=动力传输&product=压缩机" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="压缩机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">压缩机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=空气流量和压力增压器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="空气流量和压力增压器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">空气流量和压力增压器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=过滤器调节器润滑器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="过滤器/调节器/润滑器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">过滤器/调节器/润滑器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=烘干机" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="烘干机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">烘干机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=水分分离器和排水阀" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="水分分离器和排水阀" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">水分分离器和排水阀</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=气动软管" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="软管" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">气动软管</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=快速断开式软管接头" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="快速断开式软管接头" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">快速断开式软管接头</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=气动阀门" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="阀门" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">气动阀门</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=消音器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="消音器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">消音器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=动力传输&product=压力表" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="压力表" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">压力表</h4>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第四部分：密封 -->
+            <section id="mi-feng" class="category-section">
+                <h2 class="section-title">密封</h2>
+                <div class="products-grid">
+                    <a href="category.html?category=密封&product=O型圈" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="O型圈" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">O型圈</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=密封&product=压缩包装" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="压缩包装" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">压缩包装</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=密封&product=包装工具" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="包装工具" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">包装工具</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=密封&product=垫片" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="垫片" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">垫片</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=密封&product=机械密封" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="机械密封" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">机械密封</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=密封&product=密封条" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="密封条" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">密封条</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=密封&product=密封剂" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="密封剂" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">密封剂</h4>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第五部分：流量和液位控制 -->
+            <section id="liuliang-yeweikongzhi" class="category-section">
+                <h2 class="section-title">流量和液位控制</h2>
+
+                <!-- 副标题：流动 -->
+                <h4 class="subsection-title">流动</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=流量和液位控制&product=水泵" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="水泵" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">水泵</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=阀门" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="阀门" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">阀门</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=孔口" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="孔口" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">孔口</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=开关" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="开关" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">开关</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=流量计" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="流量计" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">流量计</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=景点1" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="景点" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">景点</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=搅拌机" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="搅拌机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">搅拌机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=振动器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="振动器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">振动器</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 副标题：液位 -->
+                <h4 class="subsection-title">液位</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=流量和液位控制&product=液位开关" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="开关" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">液位开关</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=液位指标" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="指标" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">液位指标</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=液位仪表" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="仪表" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">液位仪表</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=液位景点" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="景点" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">液位景点</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=流量和液位控制&product=浮标" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="浮标" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">浮标</h4>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第六部分：压力和温度控制 -->
+            <section id="yali-wendukongzhi" class="category-section">
+                <h2 class="section-title">压力和温度控制</h2>
+
+                <!-- 副标题：压力 -->
+                <h4 class="subsection-title">压力</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=压力和温度控制&product=压力仪表" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="仪表" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">压力仪表</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=压力录音机" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="录音机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">压力录音机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=压力开关" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="开关" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">压力开关</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=压力传感器" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="传感器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">压力传感器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=监管机构" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="监管机构" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">监管机构</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 副标题：温度 -->
+                <h4 class="subsection-title">温度</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=压力和温度控制&product=温度计" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="温度计" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">温度计</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=温度录音机" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="录音机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">温度录音机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=热电偶" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="热电偶" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">热电偶</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=电阻温度检测器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="电阻温度检测器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电阻温度检测器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=温度开关" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="开关" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">开关</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=恒温器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="恒温器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">恒温器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=控制器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="控制器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">控制器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=热交换器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="热交换器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">热交换器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=冷却器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="冷却器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">冷却器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=压力和温度控制&product=加热器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="加热器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">加热器</h4>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第七部分：过滤 -->
+            <section id="guo-lv" class="category-section">
+                <h2 class="section-title">过滤</h2>
+                <div class="products-grid">
+                    <a href="category.html?category=过滤&product=墨盒和外壳" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="墨盒和外壳" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">墨盒和外壳</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=滤网" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="滤网" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">滤网</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=水过滤器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="水过滤器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">水过滤器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=蒸汽疏水阀" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="蒸汽疏水阀" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">蒸汽疏水阀</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=过滤器调节器润滑器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="过滤器/调节器/润滑器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">过滤器/调节器/润滑器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=空气过滤器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="空气过滤器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">空气过滤器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=机油过滤器和撇油器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="机油过滤器和撇油器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">机油过滤器和撇油器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=穿孔板" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="穿孔板" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">穿孔板</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=金属丝网" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="金属丝网" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">金属丝网</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=塑料网" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="塑料网" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">塑料网</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=磁选机" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="磁选机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">磁选机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=筛子" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="筛子" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">筛子</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=呼吸通风口" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="呼吸通风口" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">呼吸通风口</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=过滤&product=消音器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="消音器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">消音器</h4>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第八部分：电气与照明 -->
+            <section id="dianqi-zhaoming" class="category-section">
+                <h2 class="section-title">电气与照明</h2>
+
+                <!-- 副标题：接线与连接 -->
+                <h4 class="subsection-title">接线与连接</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=电气与照明&product=电线电缆" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="电线电缆" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电线电缆</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=插头和插座" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="插头和插座" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">插头和插座</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=延长线和电源插座" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="延长线和电源插座" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">延长线和电源插座</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=热缩管" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="热缩管" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">热缩管</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=连接端子" class="product-card">
+                        <img src="./assets/images/loading.gif"
+                            alt="连接端子" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">连接端子</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 副标题：切换与控制 -->
+                <h4 class="subsection-title">切换与控制</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=电气与照明&product=开关和继电器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="开关和继电器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">开关和继电器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=漏电保护开关" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="漏电保护开关" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">漏电保护开关</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=保险丝" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="保险丝" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">保险丝</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 副标题：汽车维修 -->
+                <h4 class="subsection-title">汽车维修</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=电气与照明&product=电机" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="电机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电机</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=电源控制器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="电源控制器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电源控制器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=电机电容器和接触器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="电机电容器和接触器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电机电容器和接触器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=万用表和电器测试仪" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="万用表和电器测试仪" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">万用表和电器测试仪</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=除尘器和清洁剂" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="除尘器和清洁剂" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">除尘器和清洁剂</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 副标题：发电 -->
+                <h4 class="subsection-title">发电</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=电气与照明&product=电池" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="电池" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电池</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=电池测试仪充电器及配件" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="电池测试仪、充电器及配件" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">电池测试仪、充电器及配件</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=发电机" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="发电机" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">发电机</h4>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 副标题：灯光 -->
+                <h4 class="subsection-title">灯光</h4>
+                <div class="products-grid">
+                    <a href="category.html?category=电气与照明&product=灯泡" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="灯泡" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">灯泡</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=灯" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="灯" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">灯</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=手电筒" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="手电筒" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">手电筒</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=灯具" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="灯具" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">灯具</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=镇流器" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="镇流器" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">镇流器</h4>
+                        </div>
+                    </a>
+                    <a href="category.html?category=电气与照明&product=照明配件" class="product-card">
+                        <img src="./assets/images/loading.gif" alt="照明配件" class="product-card-image">
+                        <div class="product-card-content">
+                            <h4 class="product-card-title">照明配件</h4>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <!-- <script src="js/i18n.js"></script> -->
+    <!-- <script src="js/data.js"></script> -->
+    <!-- <script src="js/components.js"></script> -->
+    <!-- <script src="js/router.js"></script> -->
+    <script src="js/main.js"></script>
+
+    <style>
+        /* 图片悬停放大效果 */
+        .image-zoom-container {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 156px;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 8px 0;
+        }
+
+        .image-zoom-popup {
+            position: fixed;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2);
+            display: none;
+            pointer-events: none;
+        }
+
+        .image-zoom-popup img {
+            width: 400px;
+            height: 400px;
+            object-fit: contain;
+        }
+
+        /* 大屏显示，移动端隐藏 */
+        @media (max-width: 768px) {
+            .image-zoom-popup {
+                display: none !important;
+            }
+        }
+
+        /* 确保产品卡片内图片居中，边距一致 */
+        .product-card img {
+            display: block;
+            margin: 0 auto !important;
+            width: 140px !important;
+            height: 140px !important;
+        }
+    </style>
+
+    <script>
+        // 图片悬停放大功能
+        document.addEventListener('DOMContentLoaded', function () {
+            const productCards = document.querySelectorAll('.product-card');
+            const zoomPopup = document.getElementById('imageZoomPopup');
+            const zoomImage = document.getElementById('zoomImage');
+            let hoverTimeout;
+
+            // 检查是否为移动端
+            const isMobile = window.innerWidth <= 768;
+
+            if (!isMobile) {
+                // 为每个产品卡片图片添加容器
+                productCards.forEach(card => {
+                    const img = card.querySelector('img');
+                    if (img && !img.parentElement.classList.contains('image-zoom-container')) {
+                        const container = document.createElement('div');
+                        container.className = 'image-zoom-container';
+                        img.parentNode.insertBefore(container, img);
+                        container.appendChild(img);
+                    }
+                });
+
+                // 获取所有图片容器
+                const imageContainers = document.querySelectorAll('.image-zoom-container');
+
+                imageContainers.forEach(container => {
+                    const img = container.querySelector('img');
+
+                    // 鼠标悬停事件
+                    container.addEventListener('mouseenter', function () {
+                        hoverTimeout = setTimeout(function () {
+                            // 获取图片信息
+                            const imgSrc = img.getAttribute('src');
+                            const imgAlt = img.getAttribute('alt');
+                            const rect = container.getBoundingClientRect();
+
+                            // 设置放大图片
+                            zoomImage.setAttribute('src', imgSrc);
+                            zoomImage.setAttribute('alt', imgAlt);
+
+                            // 计算显示位置
+                            const popupWidth = 400;
+                            const popupHeight = 400;
+                            const viewportWidth = window.innerWidth;
+                            const viewportHeight = window.innerHeight;
+
+                            // 显示位置计算，避免溢出
+                            let left = rect.left + rect.width / 2 - popupWidth / 2;
+                            let top = rect.top + rect.height / 2 - popupHeight / 2;
+
+                            // 调整位置避免溢出
+                            if (left < 10) left = 10;
+                            if (top < 10) top = 10;
+                            if (left + popupWidth > viewportWidth - 10) {
+                                left = viewportWidth - popupWidth - 10;
+                            }
+                            if (top + popupHeight > viewportHeight - 10) {
+                                top = viewportHeight - popupHeight - 10;
+                            }
+
+                            // 设置弹窗位置
+                            zoomPopup.style.left = left + 'px';
+                            zoomPopup.style.top = top + 'px';
+                            zoomPopup.style.display = 'block';
+                        }, 1000); // 1秒后显示
+                    });
+
+                    // 鼠标离开事件
+                    container.addEventListener('mouseleave', function () {
+                        clearTimeout(hoverTimeout);
+                        zoomPopup.style.display = 'none';
+                    });
+
+                    // 鼠标移出弹窗区域
+                    zoomPopup.addEventListener('mouseleave', function () {
+                        zoomPopup.style.display = 'none';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="五金产品数据库 - 产品分类详情页">
+    <meta name="keywords" content="五金产品,数据库,分类,产品展示">
+    <title>产品分类 - 五金产品数据库</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        /* 二级页面特定样式 */
+        .sidebar {
+            background-color: var(--bg-primary);
+            border-right: 1px solid var(--border-color);
+            position: sticky;
+            top: 64px;
+            height: calc(100vh - 64px);
+            padding: var(--space-4);
+        }
+        
+        /* 二级页面产品卡片样式 */
+        .product-card-secondary {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            padding: 10px !important;
+            height: 160px;
+            width: 100%;
+
+        }
+        
+        .product-card-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-hover);
+        }
+        
+        .product-card-secondary-image {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            background-color: var(--bg-secondary);
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--text-muted);
+            position: relative;
+            border-radius: var(--radius-md);
+            flex-shrink: 0;
+            margin: 0;
+        }
+        
+        .product-card-secondary-image::before {
+            content: '📦';
+            position: absolute;
+            opacity: 0.3;
+        }
+        
+        .product-card-secondary-image[src]::before {
+            display: none;
+        }
+        
+        .product-card-secondary-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            min-width: 0;
+            height: 140px;
+        }
+        
+        .product-card-secondary-title {
+            font-size: var(--font-lg);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .product-card-secondary-description {
+            font-size: var(--font-sm);
+            color: var(--text-secondary);
+            line-height: 1.5;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            -webkit-box-orient: vertical;
+            text-align: left;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+        }
+        
+        /* 二级页面网格布局 */
+        .products-grid-secondary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-4);
+            margin-top: var(--space-6);
+        }
+        
+        /* 图片悬停放大效果 */
+        .image-zoom-container {
+            position: relative;
+            display: block;
+            width: 140px;
+            height: 140px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .image-zoom-popup {
+            position: fixed;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2);
+            display: none;
+            pointer-events: none;
+        }
+        
+        .image-zoom-popup img {
+            width: 400px;
+            height: 400px;
+            object-fit: contain;
+        }
+        
+        /* 大屏显示，移动端隐藏 */
+        @media (max-width: 768px) {
+            .image-zoom-popup {
+                display: none !important;
+            }
+            
+            .sidebar {
+                height: auto;
+                position: static;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            /* 二级页面网格布局 - 移动端 */
+            .products-grid-secondary {
+                grid-template-columns: 1fr;
+            }
+            
+            /* 二级页面产品卡片样式 - 移动端 */
+            .product-card-secondary {
+                flex-direction: row;
+                height: auto;
+            }
+            
+            .product-card-secondary-image {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: var(--space-3); text-decoration: none;">
+                    <div class="logo-placeholder"><img
+                            src="./assets/logos/logo.png"
+                            alt="恒坤电子"></div>
+                </a>
+            </div>
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input 
+                    type="search" 
+                    class="search-input" 
+                    placeholder="搜索产品..."
+                    aria-label="搜索产品"
+                    id="searchInput"
+                >
+            </div>
+            
+            <!-- Language Section -->
+            <div class="language-section">
+                <button class="language-btn active" data-lang="zh" aria-label="切换到中文">
+                    <span class="flag">🇨🇳</span>
+                    <span>中文</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" role="navigation" aria-label="主导航">
+            <ul class="nav-list nav-list2" id="navList">
+                <li class="nav-item">
+                    <a href="#top" class="nav-link active" data-category="home">
+                        选择类别
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#fastening-and-connection" class="nav-link" data-category="fastening">
+                        紧固和连接
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#manufacturing-and-machining" class="nav-link" data-category="manufacturing">
+                        制造和机械加工
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#building-and-mechanical-hardware" class="nav-link" data-category="building">
+                        建筑和机械五金
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <section class="content-area" id="contentArea" role="main">
+            <!-- 首页顶部 -->
+            <div id="top" class="page-header">
+                <h1 class="page-title">产品分类详情</h1>
+                <nav class="breadcrumb" aria-label="面包屑导航">
+                    <a href="index.html" class="breadcrumb-link">首页</a>
+                    <span class="breadcrumb-separator">></span>
+                    <a href="#" id="categoryLink" class="breadcrumb-link">产品分类</a>
+                    <span class="breadcrumb-separator">></span>
+                    <span class="breadcrumb-current" id="currentProduct">产品详情</span>
+                </nav>
+            </div>
+            
+            <script>
+                // 从URL获取产品名称并更新面包屑
+                document.addEventListener('DOMContentLoaded', function() {
+                    // 获取URL参数
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const categoryName = urlParams.get('category');
+                    const productName = urlParams.get('product');
+                    
+                    // 定义分类名称到锚点ID的映射
+                    const categoryToAnchor = {
+                        '紧固与连接': 'fastening-and-connection',
+                        '管道、管材、软管及配件': 'pipes-and-fittings',
+                        '动力传输': 'dongli-chuanshu',
+                        '密封': 'mi-feng',
+                        '流量和液位控制': 'liuliang-yeweikongzhi',
+                        '压力和温度控制': 'yali-wendukongzhi',
+                        '过滤': 'guo-lv',
+                        '电气与照明': 'dianqi-zhaoming'
+                    };
+                    
+                    // 更新面包屑中的分类名称
+                    const categoryLink = document.getElementById('categoryLink');
+                    if (categoryName && categoryLink) {
+                        categoryLink.textContent = decodeURIComponent(categoryName);
+                        // 设置分类链接，点击跳转到首页对应位置
+                        const anchorId = categoryToAnchor[categoryName] || categoryName.toLowerCase().replace(/[与、，。！？；：]/g, '-');
+                        categoryLink.href = `index.html#${anchorId}`;
+                    }
+                    
+                    // 更新面包屑中的当前产品名称，并设置为可点击链接
+                    const currentProductSpan = document.getElementById('currentProduct');
+                    if (productName && currentProductSpan) {
+                        // 创建可点击的链接
+                        const productLink = document.createElement('a');
+                        productLink.textContent = decodeURIComponent(productName);
+                        productLink.className = 'breadcrumb-link';
+                        
+                        // 设置链接地址，跳转到对应分类的锚点
+                        const anchorId = categoryToAnchor[categoryName] || categoryName.toLowerCase().replace(/[与、，。！？；：]/g, '-');
+                        productLink.href = `index.html#${anchorId}`;
+                        
+                        // 替换原来的span标签
+                        currentProductSpan.parentNode.replaceChild(productLink, currentProductSpan);
+                        
+                        // 更新页面标题
+                        document.title = productName + ' - 产品分类';
+                    }
+                    
+                    // 检查当前分类是否在页面中存在对应的section
+                    if (categoryName) {
+                        const categoryId = categoryToAnchor[categoryName];
+                        const existingSection = document.getElementById(categoryId);
+                        
+                        // 如果不存在对应的section，跳转到detail.html页面
+                        if (!existingSection) {
+                            // 如果有产品名称，直接跳转到详情页
+                            if (productName) {
+                                window.location.href = `detail.html?category=${encodeURIComponent(categoryName)}&product=${encodeURIComponent(productName)}`;
+                            } else {
+                                // 否则，显示提示信息
+                                const contentArea = document.getElementById('contentArea');
+                                contentArea.innerHTML = `
+                                    <div style="text-align: center; padding: 50px;">
+                                        <h2>分类详情正在建设中</h2>
+                                        <p>该分类的详细信息即将上线，敬请期待！</p>
+                                        <a href="index.html" style="margin-top: 20px; display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px;">返回首页</a>
+                                    </div>
+                                `;
+                            }
+                        }
+                    }
+                    
+                    // 为所有产品卡片链接添加category和product参数
+                    const productCards = document.querySelectorAll('.product-card-secondary');
+                    productCards.forEach(card => {
+                        // 获取产品名称
+                        const productTitle = card.querySelector('.product-card-secondary-title').textContent;
+                        // 获取当前分类名称
+                        let currentCategory = categoryName;
+                        
+                        // 如果URL中没有category参数，则根据当前页面位置确定分类
+                        if (!currentCategory) {
+                            // 获取当前激活的分类部分
+                            const activeSection = document.querySelector('.category-section:target') || document.querySelector('.category-section:first-child');
+                            if (activeSection) {
+                                // 从section的id获取分类名称
+                                const sectionId = activeSection.id;
+                                // 从映射中反向查找分类名称
+                                for (const [catName, anchorId] of Object.entries(categoryToAnchor)) {
+                                    if (anchorId === sectionId) {
+                                        currentCategory = catName;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        
+                        // 更新产品卡片链接，添加父产品名称
+                        card.href = `detail.html?category=${encodeURIComponent(currentCategory)}&parentProduct=${encodeURIComponent(productName)}&product=${encodeURIComponent(productTitle)}`;
+                    });
+                });
+            </script>
+
+            <!-- 图片悬停放大弹窗 -->
+            <div class="image-zoom-popup" id="imageZoomPopup">
+                <img src="" alt="放大图片" id="zoomImage">
+            </div>
+
+            <!-- 第一部分：紧固和连接 -->
+            <section id="fastening-and-connection" class="category-section">
+                <h2 class="section-title">紧固和连接</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/home/jingu/01jingujian/01/jingujian01.jpg" alt="内六角螺钉" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">内六角螺钉</h4>
+                            <p class="product-card-secondary-description">与平头和圆头螺钉相比，这些螺钉的驱动深度更深，能够承受更大的扭矩，从而实现更牢固的固定。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/home/jingu/01jingujian/01/jingujian02.jpg" alt="圆头螺钉" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">圆头螺钉</h4>
+                            <p class="product-card-secondary-description">略高于表面，外观低调，而且比平头螺丝更牢固。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/home/jingu/01jingujian/01/jingujian03.jpg" alt="六角头螺钉" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">六角头螺钉</h4>
+                            <p class="product-card-secondary-description">与螺母配合使用，可形成比扁平螺钉和圆螺钉更牢固的连接。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片4 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/home/jingu/01jingujian/01/jingujian04.jpg" alt="沉头螺钉" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">沉头螺钉</h4>
+                            <p class="product-card-secondary-description">头部完全沉入材料表面，适合需要平整外观的应用场景。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片5 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/home/jingu/01jingujian/01/jingujian05.jpg" alt="自攻螺钉" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">自攻螺钉</h4>
+                            <p class="product-card-secondary-description">能够在材料中自行攻丝，无需预先钻孔，提高安装效率。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片6 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/home/jingu/01jingujian/01/jingujian06.jpg" alt="限位轴肩凸螺栓" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">限位轴肩凸螺栓</h4>
+                            <p class="product-card-secondary-description">安装过程中，旋转气缸盖下方的部件，以引导和对齐它们。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片7 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/home/jingu/01jingujian/01/jingujian07.jpg" alt="紧定螺钉" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">紧定螺钉</h4>
+                            <p class="product-card-secondary-description">与用螺纹将材料固定在一起的螺钉不同，螺钉是通过在尖端施加压力来固定部件的。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片8 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/home/jingu/01jingujian/01/jingujian08.jpg" alt="木螺钉" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">木螺钉</h4>
+                            <p class="product-card-secondary-description">将材料固定到木头上，或将木块固定到彼此之间。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片9 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="锁紧螺母" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">锁紧螺母</h4>
+                            <p class="product-card-secondary-description">具有防松设计，可防止在振动环境中松动。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片10 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="平垫圈" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">平垫圈</h4>
+                            <p class="product-card-secondary-description">增加接触面积，防止螺栓或螺母沉入材料表面。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片11 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="弹簧垫圈" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">弹簧垫圈</h4>
+                            <p class="product-card-secondary-description">具有弹性，可防止螺栓或螺母松动，提高连接可靠性。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片12 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="齿形垫圈" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">齿形垫圈</h4>
+                            <p class="product-card-secondary-description">具有锯齿状边缘，可防止螺栓或螺母松动，适合需要高强度连接的场合。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片13 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="膨胀螺栓" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">膨胀螺栓</h4>
+                            <p class="product-card-secondary-description">通过膨胀原理固定在混凝土、砖墙等实心材料中，安装简便，承载能力强。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第二部分：制造和机械加工 -->
+            <section id="manufacturing-and-machining" class="category-section">
+                <h2 class="section-title">制造和机械加工</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="钻头" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">钻头</h4>
+                            <p class="product-card-secondary-description">用于在各种材料上钻孔，包括金属、木材、塑料等。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="铣刀" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">铣刀</h4>
+                            <p class="product-card-secondary-description">用于铣削加工，可在工件表面加工出各种形状和轮廓。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="丝锥" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">丝锥</h4>
+                            <p class="product-card-secondary-description">用于加工内螺纹，配合板牙使用可实现完整的螺纹加工。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片4 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="板牙" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">板牙</h4>
+                            <p class="product-card-secondary-description">用于加工外螺纹，可与丝锥配合使用实现完整的螺纹加工。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片5 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="车刀" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">车刀</h4>
+                            <p class="product-card-secondary-description">用于车床加工，可加工各种旋转表面和螺纹。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片6 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="砂轮" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">砂轮</h4>
+                            <p class="product-card-secondary-description">用于磨削加工，可对工件表面进行精加工，提高表面光洁度。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片7 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="锯片" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">锯片</h4>
+                            <p class="product-card-secondary-description">用于切割各种材料，包括金属、木材、塑料等。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片8 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="铰刀" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">铰刀</h4>
+                            <p class="product-card-secondary-description">用于对已钻孔进行精加工，提高孔的尺寸精度和表面光洁度。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片9 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="镗刀" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">镗刀</h4>
+                            <p class="product-card-secondary-description">用于加工大直径孔和精密孔，可实现高精度加工。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片10 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="拉刀" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">拉刀</h4>
+                            <p class="product-card-secondary-description">用于拉削加工，可一次性加工出复杂形状的内孔或外表面。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第三部分：建筑和机械五金 -->
+            <section id="building-and-mechanical-hardware" class="category-section">
+                <h2 class="section-title">建筑和机械五金</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="合页" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">合页</h4>
+                            <p class="product-card-secondary-description">用于连接两个物体，允许它们之间进行转动，广泛应用于门窗、家具等。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="拉手" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">拉手</h4>
+                            <p class="product-card-secondary-description">用于拉动或推动物体，如门、抽屉等，提供舒适的握持体验。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="门锁" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">门锁</h4>
+                            <p class="product-card-secondary-description">用于锁定门，提供安全保障，有多种类型和规格可供选择。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片4 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="铰链" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">铰链</h4>
+                            <p class="product-card-secondary-description">用于连接两个物体，允许它们之间进行转动，与合页类似，但结构更复杂，承载能力更强。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片5 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="插销" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">插销</h4>
+                            <p class="product-card-secondary-description">用于固定门或窗，防止意外打开，增加安全性。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片6 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="闭门器" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">闭门器</h4>
+                            <p class="product-card-secondary-description">用于自动关闭门，可调节关门速度和力度，提高安全性和便利性。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片7 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="地弹簧" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">地弹簧</h4>
+                            <p class="product-card-secondary-description">用于玻璃门的自动关闭，安装在地面，美观且耐用。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片8 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="门吸" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">门吸</h4>
+                            <p class="product-card-secondary-description">用于固定门，防止门被风吹动或意外关闭，保护门和墙面。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片9 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="抽屉导轨" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">抽屉导轨</h4>
+                            <p class="product-card-secondary-description">用于抽屉的滑动，提供平稳的开启和关闭体验，有多种长度和承重能力可供选择。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片10 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="滑轨" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">滑轨</h4>
+                            <p class="product-card-secondary-description">用于各种滑动装置，如抽屉、键盘托盘等，提供平稳的滑动体验。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第四部分：管道、管材、软管及配件 -->
+            <section id="pipes-and-fittings" class="category-section">
+                <h2 class="section-title">管道、管材、软管及配件</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="不锈钢管" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">不锈钢管</h4>
+                            <p class="product-card-secondary-description">具有优异的耐腐蚀性和高强度，广泛应用于石油、化工、建筑等领域。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="PVC管" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">PVC管</h4>
+                            <p class="product-card-secondary-description">重量轻、耐腐蚀、价格低廉，常用于给排水、通风等工程。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="软管接头" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">软管接头</h4>
+                            <p class="product-card-secondary-description">用于连接软管和设备，具有良好的密封性和连接强度。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第五部分：动力传输 -->
+            <section id="dongli-chuanshu" class="category-section">
+                <h2 class="section-title">动力传输</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="轴承" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">轴承</h4>
+                            <p class="product-card-secondary-description">用于减少旋转运动中的摩擦，提高机械效率，延长设备寿命。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="齿轮" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">齿轮</h4>
+                            <p class="product-card-secondary-description">用于传递动力和运动，改变转速和扭矩，是机械传动中的核心部件。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="传动带" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">传动带</h4>
+                            <p class="product-card-secondary-description">用于传递动力，具有缓冲、减振和过载保护功能，应用广泛。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第六部分：密封 -->
+            <section id="mi-feng" class="category-section">
+                <h2 class="section-title">密封</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="O型圈" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">O型圈</h4>
+                            <p class="product-card-secondary-description">截面为圆形的橡胶密封件，用于静密封和动密封，密封性能优异。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="机械密封" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">机械密封</h4>
+                            <p class="product-card-secondary-description">用于旋转轴的密封，具有泄漏量小、寿命长、适用范围广等优点。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="垫片" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">垫片</h4>
+                            <p class="product-card-secondary-description">用于两个静止表面之间的密封，防止流体泄漏，有多种材料和结构可供选择。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第七部分：流量和液位控制 -->
+            <section id="liuliang-yeweikongzhi" class="category-section">
+                <h2 class="section-title">流量和液位控制</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="流量计" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">流量计</h4>
+                            <p class="product-card-secondary-description">用于测量流体的流量，包括液体和气体，广泛应用于工业自动化领域。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="液位计" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">液位计</h4>
+                            <p class="product-card-secondary-description">用于测量容器内液体的液位，有多种测量原理和安装方式。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="流量控制阀" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">流量控制阀</h4>
+                            <p class="product-card-secondary-description">用于调节流体的流量，实现精确控制，广泛应用于各种工业过程。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第八部分：压力和温度控制 -->
+            <section id="yali-wendukongzhi" class="category-section">
+                <h2 class="section-title">压力和温度控制</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="压力表" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">压力表</h4>
+                            <p class="product-card-secondary-description">用于测量流体的压力，有多种类型和精度等级可供选择。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="温度计" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">温度计</h4>
+                            <p class="product-card-secondary-description">用于测量物体的温度，有多种测量原理和应用场景。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="压力控制阀" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">压力控制阀</h4>
+                            <p class="product-card-secondary-description">用于调节和控制流体的压力，实现稳定的压力输出。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第九部分：过滤 -->
+            <section id="guo-lv" class="category-section">
+                <h2 class="section-title">过滤</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="空气过滤器" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">空气过滤器</h4>
+                            <p class="product-card-secondary-description">用于过滤空气中的杂质，提高空气质量，保护设备和人员健康。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="液体过滤器" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">液体过滤器</h4>
+                            <p class="product-card-secondary-description">用于过滤液体中的杂质，提高液体纯度，保护下游设备。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="过滤器滤芯" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">过滤器滤芯</h4>
+                            <p class="product-card-secondary-description">过滤器的核心部件，用于捕获和去除杂质，需要定期更换。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分割线 -->
+            <div class="divider-thick"></div>
+
+            <!-- 第十部分：电气与照明 -->
+            <section id="dianqi-zhaoming" class="category-section">
+                <h2 class="section-title">电气与照明</h2>
+                <div class="products-grid-secondary">
+                    <!-- 产品卡片1 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="断路器" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">断路器</h4>
+                            <p class="product-card-secondary-description">用于保护电路，防止过载和短路，是电气系统中的重要安全部件。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片2 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="开关插座" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">开关插座</h4>
+                            <p class="product-card-secondary-description">用于控制电路的通断和提供电源插座，是电气系统中的基础部件。</p>
+                        </div>
+                    </a>
+                    
+                    <!-- 产品卡片3 -->
+                    <a href="detail.html" class="product-card-secondary" style="text-decoration: none; color: inherit;">
+                        <div class="image-zoom-container">
+                            <img src="./assets/images/loading.gif" alt="LED照明灯具" class="product-card-secondary-image">
+                        </div>
+                        <div class="product-card-secondary-content">
+                            <h4 class="product-card-secondary-title">LED照明灯具</h4>
+                            <p class="product-card-secondary-description">具有节能、长寿、环保等优点，广泛应用于各种照明场景。</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        // 图片悬停放大功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageContainers = document.querySelectorAll('.image-zoom-container');
+            const zoomPopup = document.getElementById('imageZoomPopup');
+            const zoomImage = document.getElementById('zoomImage');
+            let hoverTimeout;
+            
+            // 检查是否为移动端
+            const isMobile = window.innerWidth <= 768;
+            
+            if (!isMobile) {
+                imageContainers.forEach(container => {
+                    const img = container.querySelector('img');
+                    
+                    // 鼠标悬停事件
+                    container.addEventListener('mouseenter', function() {
+                        hoverTimeout = setTimeout(function() {
+                            // 获取图片信息
+                            const imgSrc = img.getAttribute('src');
+                            const imgAlt = img.getAttribute('alt');
+                            const rect = container.getBoundingClientRect();
+                            
+                            // 设置放大图片
+                            zoomImage.setAttribute('src', imgSrc);
+                            zoomImage.setAttribute('alt', imgAlt);
+                            
+                            // 计算显示位置
+                            const popupWidth = 400;
+                            const popupHeight = 400;
+                            const viewportWidth = window.innerWidth;
+                            const viewportHeight = window.innerHeight;
+                            
+                            // 显示位置计算，避免溢出
+                            let left = rect.left + rect.width / 2 - popupWidth / 2;
+                            let top = rect.top + rect.height / 2 - popupHeight / 2;
+                            
+                            // 调整位置避免溢出
+                            if (left < 10) left = 10;
+                            if (top < 10) top = 10;
+                            if (left + popupWidth > viewportWidth - 10) {
+                                left = viewportWidth - popupWidth - 10;
+                            }
+                            if (top + popupHeight > viewportHeight - 10) {
+                                top = viewportHeight - popupHeight - 10;
+                            }
+                            
+                            // 设置弹窗位置
+                            zoomPopup.style.left = left + 'px';
+                            zoomPopup.style.top = top + 'px';
+                            zoomPopup.style.display = 'block';
+                        }, 1000); // 1秒后显示
+                    });
+                    
+                    // 鼠标离开事件
+                    container.addEventListener('mouseleave', function() {
+                        clearTimeout(hoverTimeout);
+                        zoomPopup.style.display = 'none';
+                    });
+                    
+                    // 鼠标移出弹窗区域
+                    zoomPopup.addEventListener('mouseleave', function() {
+                        zoomPopup.style.display = 'none';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

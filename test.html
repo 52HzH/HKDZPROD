@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面 - 五金产品数据库</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; 
+            line-height: 1.6;
+        }
+        .test-section { 
+            margin: 20px 0; 
+            padding: 20px; 
+            border: 1px solid #ddd; 
+            border-radius: 8px;
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 10px 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 五金产品数据库 - 功能测试</h1>
+    
+    <div class="test-section">
+        <h2>📋 测试结果</h2>
+        <div id="testResults"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🚀 快速操作</h2>
+        <a href="index.html" class="btn">进入主应用</a>
+        <button onclick="runTests()" class="btn">重新测试</button>
+        <button onclick="clearResults()" class="btn">清除结果</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>📁 项目文件检查</h2>
+        <div id="fileCheck"></div>
+    </div>
+
+    <script>
+        // 测试结果存储
+        let testResults = [];
+        
+        function addResult(testName, status, message) {
+            testResults.push({ testName, status, message, time: new Date().toLocaleTimeString() });
+            updateResults();
+        }
+        
+        function updateResults() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.innerHTML = testResults.map(result => {
+                const statusClass = result.status;
+                const statusIcon = result.status === 'success' ? '✅' : result.status === 'error' ? '❌' : '⚠️';
+                return `
+                    <div class="${statusClass}">
+                        <strong>${statusIcon} ${result.testName}</strong> - ${result.message} <small>(${result.time})</small>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function clearResults() {
+            testResults = [];
+            updateResults();
+        }
+        
+        // 文件检查
+        function checkFiles() {
+            const files = [
+                'index.html',
+                'css/main.css',
+                'css/components.css',
+                'css/responsive.css',
+                'css/reset.css',
+                'js/main.js',
+                'js/router.js',
+                'js/components.js',
+                'js/data.js',
+                'js/i18n.js',
+                'js/utils.js',
+                'README.md'
+            ];
+            
+            const fileCheckDiv = document.getElementById('fileCheck');
+            let results = '<h3>项目文件检查：</h3>';
+            
+            files.forEach(file => {
+                // 这里我们只能显示文件列表，因为浏览器不能直接检查文件存在性
+                results += `<div>📄 ${file}</div>`;
+            });
+            
+            results += '<p><em>注意：在浏览器环境中无法直接验证文件存在性，以上显示项目结构</em></p>';
+            fileCheckDiv.innerHTML = results;
+        }
+        
+        // 运行测试
+        function runTests() {
+            clearResults();
+            
+            // 测试1: 页面加载
+            addResult('页面加载', 'success', '测试页面正常加载');
+            
+            // 测试2: JavaScript环境
+            try {
+                if (typeof fetch !== 'undefined') {
+                    addResult('JavaScript环境', 'success', '现代JavaScript环境支持');
+                } else {
+                    addResult('JavaScript环境', 'warning', 'fetch API不可用，但基本功能正常');
+                }
+            } catch (e) {
+                addResult('JavaScript环境', 'error', 'JavaScript环境检查失败: ' + e.message);
+            }
+            
+            // 测试3: CSS支持
+            try {
+                const testElement = document.createElement('div');
+                testElement.style.display = 'flex';
+                if (testElement.style.display === 'flex') {
+                    addResult('CSS特性支持', 'success', '现代CSS特性支持良好');
+                } else {
+                    addResult('CSS特性支持', 'warning', '部分CSS特性可能不支持');
+                }
+            } catch (e) {
+                addResult('CSS特性支持', 'error', 'CSS检查失败: ' + e.message);
+            }
+            
+            // 测试4: 响应式支持
+            try {
+                if (window.matchMedia) {
+                    addResult('响应式支持', 'success', '媒体查询API可用');
+                } else {
+                    addResult('响应式支持', 'warning', '媒体查询API不可用，但基本响应式功能正常');
+                }
+            } catch (e) {
+                addResult('响应式支持', 'error', '响应式检查失败: ' + e.message);
+            }
+            
+            // 测试5: 国际化支持
+            try {
+                if (typeof Intl !== 'undefined') {
+                    addResult('国际化支持', 'success', 'Intl API可用，支持国际化功能');
+                } else {
+                    addResult('国际化支持', 'warning', 'Intl API不可用，但基本功能正常');
+                }
+            } catch (e) {
+                addResult('国际化支持', 'error', '国际化检查失败: ' + e.message);
+            }
+            
+            // 测试6: 本地存储
+            try {
+                localStorage.setItem('test', 'value');
+                const value = localStorage.getItem('test');
+                localStorage.removeItem('test');
+                if (value === 'value') {
+                    addResult('本地存储', 'success', 'localStorage功能正常');
+                } else {
+                    addResult('本地存储', 'warning', 'localStorage可能有限制');
+                }
+            } catch (e) {
+                addResult('本地存储', 'warning', 'localStorage不可用: ' + e.message);
+            }
+            
+            // 运行文件检查
+            checkFiles();
+            
+            // 添加总结
+            const successCount = testResults.filter(r => r.status === 'success').length;
+            const totalCount = testResults.length;
+            addResult('测试总结', 'success', `完成 ${successCount}/${totalCount} 项测试`);
+        }
+        
+        // 页面加载时自动运行测试
+        window.addEventListener('load', runTests);
+    </script>
+</body>
+</html>
